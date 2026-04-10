@@ -1,0 +1,509 @@
+{
+  "databaseSchema": {
+    "tables": {
+      "categories": {
+        "fields": {
+          "id": {
+            "type": "UUID",
+            "primaryKey": true,
+            "autoGenerate": true
+          },
+          "name": {
+            "type": "VARCHAR(255)",
+            "required": true
+          },
+          "slug": {
+            "type": "VARCHAR(255)",
+            "unique": true,
+            "required": true
+          },
+          "description": {
+            "type": "TEXT"
+          },
+          "image_url": {
+            "type": "VARCHAR(500)"
+          },
+          "display_order": {
+            "type": "INTEGER",
+            "default": 0
+          },
+          "created_at": {
+            "type": "TIMESTAMP",
+            "default": "CURRENT_TIMESTAMP"
+          }
+        },
+        "indexes": [
+          "slug"
+        ]
+      },
+      "products": {
+        "fields": {
+          "id": {
+            "type": "UUID",
+            "primaryKey": true,
+            "autoGenerate": true
+          },
+          "name": {
+            "type": "VARCHAR(255)",
+            "required": true
+          },
+          "slug": {
+            "type": "VARCHAR(255)",
+            "unique": true,
+            "required": true
+          },
+          "description": {
+            "type": "TEXT",
+            "required": true
+          },
+          "ingredients": {
+            "type": "TEXT"
+          },
+          "benefits": {
+            "type": "TEXT"
+          },
+          "price": {
+            "type": "DECIMAL(10,2)",
+            "required": true
+          },
+          "compare_price": {
+            "type": "DECIMAL(10,2)"
+          },
+          "image_url": {
+            "type": "VARCHAR(500)",
+            "required": true
+          },
+          "images": {
+            "type": "JSONB"
+          },
+          "category_id": {
+            "type": "UUID",
+            "foreignKey": "categories.id"
+          },
+          "stock_quantity": {
+            "type": "INTEGER",
+            "default": 0
+          },
+          "rating": {
+            "type": "DECIMAL(3,2)",
+            "default": 0
+          },
+          "num_reviews": {
+            "type": "INTEGER",
+            "default": 0
+          },
+          "featured": {
+            "type": "BOOLEAN",
+            "default": false
+          },
+          "is_bestseller": {
+            "type": "BOOLEAN",
+            "default": false
+          },
+          "created_at": {
+            "type": "TIMESTAMP",
+            "default": "CURRENT_TIMESTAMP"
+          },
+          "updated_at": {
+            "type": "TIMESTAMP",
+            "default": "CURRENT_TIMESTAMP"
+          }
+        },
+        "indexes": [
+          "category_id",
+          "slug",
+          "created_at"
+        ]
+      },
+      "reviews": {
+        "fields": {
+          "id": {
+            "type": "UUID",
+            "primaryKey": true,
+            "autoGenerate": true
+          },
+          "product_id": {
+            "type": "UUID",
+            "foreignKey": "products.id",
+            "required": true
+          },
+          "customer_name": {
+            "type": "VARCHAR(255)",
+            "required": true
+          },
+          "rating": {
+            "type": "INTEGER",
+            "required": true
+          },
+          "comment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "verified": {
+            "type": "BOOLEAN",
+            "default": false
+          },
+          "created_at": {
+            "type": "TIMESTAMP",
+            "default": "CURRENT_TIMESTAMP"
+          }
+        },
+        "indexes": [
+          "product_id"
+        ]
+      },
+      "customers": {
+        "fields": {
+          "id": {
+            "type": "UUID",
+            "primaryKey": true,
+            "autoGenerate": true
+          },
+          "name": {
+            "type": "VARCHAR(255)",
+            "required": true
+          },
+          "email": {
+            "type": "VARCHAR(255)",
+            "unique": true,
+            "required": true
+          },
+          "phone": {
+            "type": "VARCHAR(20)",
+            "required": true
+          },
+          "address": {
+            "type": "JSONB"
+          },
+          "created_at": {
+            "type": "TIMESTAMP",
+            "default": "CURRENT_TIMESTAMP"
+          }
+        },
+        "indexes": [
+          "email"
+        ]
+      },
+      "orders": {
+        "fields": {
+          "id": {
+            "type": "UUID",
+            "primaryKey": true,
+            "autoGenerate": true
+          },
+          "order_number": {
+            "type": "VARCHAR(50)",
+            "unique": true
+          },
+          "customer_id": {
+            "type": "UUID",
+            "foreignKey": "customers.id"
+          },
+          "customer_name": {
+            "type": "VARCHAR(255)",
+            "required": true
+          },
+          "customer_email": {
+            "type": "VARCHAR(255)",
+            "required": true
+          },
+          "customer_phone": {
+            "type": "VARCHAR(20)",
+            "required": true
+          },
+          "shipping_address": {
+            "type": "JSONB",
+            "required": true
+          },
+          "items": {
+            "type": "JSONB",
+            "required": true
+          },
+          "subtotal": {
+            "type": "DECIMAL(10,2)",
+            "required": true
+          },
+          "shipping_charge": {
+            "type": "DECIMAL(10,2)",
+            "default": 0
+          },
+          "tax_amount": {
+            "type": "DECIMAL(10,2)",
+            "default": 0
+          },
+          "discount_amount": {
+            "type": "DECIMAL(10,2)",
+            "default": 0
+          },
+          "total_amount": {
+            "type": "DECIMAL(10,2)",
+            "required": true
+          },
+          "payment_method": {
+            "type": "VARCHAR(50)",
+            "required": true
+          },
+          "payment_status": {
+            "type": "VARCHAR(50)",
+            "default": "pending"
+          },
+          "order_status": {
+            "type": "VARCHAR(50)",
+            "default": "pending"
+          },
+          "coupon_code": {
+            "type": "VARCHAR(50)"
+          },
+          "created_at": {
+            "type": "TIMESTAMP",
+            "default": "CURRENT_TIMESTAMP"
+          },
+          "updated_at": {
+            "type": "TIMESTAMP",
+            "default": "CURRENT_TIMESTAMP"
+          }
+        },
+        "indexes": [
+          "customer_id",
+          "order_number",
+          "created_at"
+        ]
+      },
+      "coupons": {
+        "fields": {
+          "id": {
+            "type": "UUID",
+            "primaryKey": true,
+            "autoGenerate": true
+          },
+          "code": {
+            "type": "VARCHAR(50)",
+            "unique": true,
+            "required": true
+          },
+          "discount_type": {
+            "type": "VARCHAR(20)",
+            "required": true
+          },
+          "discount_value": {
+            "type": "DECIMAL(10,2)",
+            "required": true
+          },
+          "min_order_value": {
+            "type": "DECIMAL(10,2)",
+            "default": 0
+          },
+          "max_discount": {
+            "type": "DECIMAL(10,2)"
+          },
+          "valid_from": {
+            "type": "TIMESTAMP"
+          },
+          "valid_until": {
+            "type": "TIMESTAMP"
+          },
+          "usage_limit": {
+            "type": "INTEGER"
+          },
+          "times_used": {
+            "type": "INTEGER",
+            "default": 0
+          },
+          "is_active": {
+            "type": "BOOLEAN",
+            "default": true
+          },
+          "created_at": {
+            "type": "TIMESTAMP",
+            "default": "CURRENT_TIMESTAMP"
+          }
+        },
+        "indexes": [
+          "code"
+        ]
+      },
+      "hero_sections": {
+        "fields": {
+          "id": {
+            "type": "UUID",
+            "primaryKey": true,
+            "autoGenerate": true
+          },
+          "title": {
+            "type": "VARCHAR(255)",
+            "required": true
+          },
+          "subtitle": {
+            "type": "VARCHAR(500)"
+          },
+          "description": {
+            "type": "TEXT"
+          },
+          "cta_text": {
+            "type": "VARCHAR(100)"
+          },
+          "cta_link": {
+            "type": "VARCHAR(500)"
+          },
+          "background_image_url": {
+            "type": "VARCHAR(500)"
+          },
+          "display_order": {
+            "type": "INTEGER",
+            "default": 0
+          },
+          "published": {
+            "type": "BOOLEAN",
+            "default": true
+          },
+          "created_at": {
+            "type": "TIMESTAMP",
+            "default": "CURRENT_TIMESTAMP"
+          }
+        },
+        "indexes": [
+          "display_order"
+        ]
+      },
+      "testimonials": {
+        "fields": {
+          "id": {
+            "type": "UUID",
+            "primaryKey": true,
+            "autoGenerate": true
+          },
+          "name": {
+            "type": "VARCHAR(255)",
+            "required": true
+          },
+          "role": {
+            "type": "VARCHAR(255)"
+          },
+          "text": {
+            "type": "TEXT",
+            "required": true
+          },
+          "image_url": {
+            "type": "VARCHAR(500)"
+          },
+          "rating": {
+            "type": "DECIMAL(3,2)",
+            "default": 5
+          },
+          "display_order": {
+            "type": "INTEGER",
+            "default": 0
+          },
+          "published": {
+            "type": "BOOLEAN",
+            "default": true
+          },
+          "created_at": {
+            "type": "TIMESTAMP",
+            "default": "CURRENT_TIMESTAMP"
+          }
+        },
+        "indexes": [
+          "display_order"
+        ]
+      },
+      "settings": {
+        "fields": {
+          "id": {
+            "type": "UUID",
+            "primaryKey": true,
+            "autoGenerate": true
+          },
+          "site_name": {
+            "type": "VARCHAR(255)",
+            "required": true
+          },
+          "site_logo": {
+            "type": "TEXT"
+          },
+          "contact_phone": {
+            "type": "VARCHAR(20)"
+          },
+          "contact_email": {
+            "type": "VARCHAR(255)"
+          },
+          "whatsapp_number": {
+            "type": "VARCHAR(20)"
+          },
+          "social_facebook": {
+            "type": "TEXT"
+          },
+          "social_instagram": {
+            "type": "TEXT"
+          },
+          "social_twitter": {
+            "type": "TEXT"
+          },
+          "address": {
+            "type": "TEXT"
+          },
+          "shipping_charge": {
+            "type": "DECIMAL(10,2)",
+            "default": 50
+          },
+          "tax_rate": {
+            "type": "DECIMAL(5,2)",
+            "default": 0
+          },
+          "tax_name": {
+            "type": "VARCHAR(50)",
+            "default": "GST"
+          },
+          "free_shipping_threshold": {
+            "type": "DECIMAL(10,2)",
+            "default": 999
+          },
+          "updated_at": {
+            "type": "TIMESTAMP",
+            "default": "CURRENT_TIMESTAMP"
+          }
+        }
+      },
+      "payment_settings": {
+        "fields": {
+          "id": {
+            "type": "UUID",
+            "primaryKey": true,
+            "autoGenerate": true
+          },
+          "upi_qr_code_url": {
+            "type": "TEXT"
+          },
+          "upi_number": {
+            "type": "VARCHAR(100)"
+          },
+          "instructions": {
+            "type": "TEXT"
+          },
+          "is_active": {
+            "type": "BOOLEAN",
+            "default": false
+          },
+          "updated_at": {
+            "type": "TIMESTAMP",
+            "default": "CURRENT_TIMESTAMP"
+          }
+        }
+      }
+    },
+    "apiResources": [
+      "categories",
+      "products",
+      "reviews",
+      "customers",
+      "orders",
+      "coupons",
+      "hero_sections",
+      "testimonials",
+      "settings",
+      "payment_settings"
+    ]
+  },
+  "projectId": "a5ab7204-42a5-4cbd-ab95-20b2712602a1",
+  "savedAt": "2026-04-10T17:15:41.614Z"
+}
