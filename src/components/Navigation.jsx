@@ -4,7 +4,8 @@ import { ShoppingCart, Menu, X, Search, User } from "lucide-react";
 import { useSettings } from "../contexts/SettingsContext";
 import { useCart } from "../contexts/CartContext";
 import { useAuth } from "../contexts/AuthContext";
-import { COMPANY_NAME, COMPANY_LOGO } from "../constants";
+import { COMPANY_NAME } from "../constants";
+import Logo from "../assets/logo.png";
 export default function Navigation() {
   const { settings } = useSettings();
   const { cart } = useCart();
@@ -17,12 +18,12 @@ export default function Navigation() {
       style={{ top: "var(--qobo-banner-height, 0px)" }}
     >
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-20">
           <Link to="/" className="flex items-center space-x-2">
             <img
-              src={settings?.site_logo || COMPANY_LOGO}
+              src={settings?.site_logo || Logo}
               alt={settings?.site_name || COMPANY_NAME}
-              className="h-10 w-10"
+              className="h-16 w-16 object-contain"
             />
             <span className="text-xl font-serif font-bold text-white">
               {settings?.site_name || COMPANY_NAME}
