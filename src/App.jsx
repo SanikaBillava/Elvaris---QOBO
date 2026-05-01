@@ -1,6 +1,5 @@
 import React, { useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { QoboBanner } from "@qobo/banner";
 import {
   AdminProtectedRoute,
   initializeAdminAuthFromUrl,
@@ -49,10 +48,6 @@ export default function App() {
       <AuthProvider>
         <CartProvider>
           <Router>
-          <QoboBanner
-            apiKey={import.meta.env.VITE_API_KEY}
-            apiBaseUrl={import.meta.env.VITE_API_BASE_URL}
-          />
           <Navigation />
           <div className="flex flex-col min-h-screen">
             <main className="flex-grow">

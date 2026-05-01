@@ -14,16 +14,15 @@ export default function Navigation() {
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
   return (
     <nav
-      className="sticky z-[60] bg-green-900 border-b border-green-800 shadow-sm"
-      style={{ top: "var(--qobo-banner-height, 0px)" }}
+      className="sticky top-0 z-[60] bg-green-900 border-b border-green-800 shadow-sm"
     >
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-20">
-          <Link to="/" className="flex items-center space-x-2">
+          <Link to="/" className="flex items-center space-x-3">
             <img
               src={settings?.site_logo || Logo}
               alt={settings?.site_name || COMPANY_NAME}
-              className="h-16 w-16 object-contain"
+              className="h-[4.5rem] w-auto max-w-[240px] object-contain transform scale-[1.15] origin-left"
             />
             <span className="text-xl font-serif font-bold text-white">
               {settings?.site_name || COMPANY_NAME}
