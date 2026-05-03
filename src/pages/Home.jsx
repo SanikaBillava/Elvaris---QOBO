@@ -67,43 +67,78 @@ export default function Home() {
     return <ErrorMessage message={error} />;
   }
 
+  const productImages = [
+    "/Products/Apricot scrub.jpeg",
+    "/Products/Salic Face Wash.jpeg",
+    "/Products/adv hair serum.jpeg",
+    "/Products/de pigment serum.jpeg",
+    "/Products/fermented rice water face wash.jpeg",
+    "/Products/hair tonic serum.jpeg",
+    "/Products/herbal premium hair oil.jpeg",
+    "/Products/matte sunscreen.jpeg",
+    "/Products/papaya face wash.jpeg",
+    "/Products/pigmnet control cream.jpeg",
+    "/Products/pore minimizing serum.jpeg",
+    "/Products/salic serum.jpeg",
+    "/Products/shahi ubtan face wash.jpeg",
+    "/Products/skin hydrating face wash.jpeg",
+    "/Products/skin hydrating serum.jpeg",
+    "/Products/skin lift serum.jpeg",
+    "/Products/tan removal pack.jpeg",
+    "/Products/under eye roll-on gel.jpeg",
+    "/Products/viatmin c cream.jpeg",
+    "/Products/vitamin c face wash.jpeg",
+    "/Products/vitamin c serum.jpeg"
+  ];
+
+  const marqueeImages = [...productImages, ...productImages];
+
   const renderHeroSection = () => {
     if (!hero) {
       return null;
     }
 
     return (
-      <section className="relative min-h-[600px] flex flex-col md:flex-row">
-        {/* Left Side */}
-        <div className="flex-1 bg-[#FDFBF9] flex items-center justify-center p-8 md:p-16 lg:p-24 order-2 md:order-1 duration-500 ease-in-out">
-          <div className="max-w-xl text-left">
-            <h1 className="font-serif text-5xl md:text-6xl font-bold mb-4 text-gray-900 duration-500 ease-in-out">
-              {hero.title}
-            </h1>
-            <p className="text-xl md:text-2xl mb-2 text-gray-600 tracking-[0.2em] uppercase text-sm font-medium duration-500 ease-in-out">{hero.subtitle}</p>
-            <p className="text-lg mb-8 text-gray-500 duration-500 ease-in-out">{hero.description}</p>
-
-            {hero.cta_text && (
-              <Link
-                to={hero.cta_link || "/products"}
-                className="inline-flex items-center space-x-2 bg-forest text-white px-8 py-3 rounded-full font-semibold hover:bg-forest/90 shadow-[0_0_15px_rgba(45,90,39,0.3)] hover:shadow-[0_0_20px_rgba(45,90,39,0.5)] transition-all duration-500 ease-in-out"
+      <section className="relative h-[400px] flex items-center justify-center overflow-hidden bg-black">
+        {/* Marquee Background */}
+        <div className="absolute inset-0 z-0 opacity-55 flex items-center">
+          <div className="flex animate-marquee h-full" style={{ width: 'max-content' }}>
+            {marqueeImages.map((src, index) => (
+              <div
+                key={index}
+                className="w-[200px] sm:w-[300px] h-full flex-shrink-0"
               >
-                <span>{hero.cta_text}</span>
-                <ArrowRight className="w-5 h-5" />
-              </Link>
-            )}
+                <img
+                  src={src}
+                  alt={`Product ${index}`}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            ))}
           </div>
         </div>
-        {/* Right Side */}
-        <div className="flex-1 relative order-1 md:order-2 h-[400px] md:h-auto overflow-hidden duration-500 ease-in-out">
-          <div
-            className="w-full h-full animate-float duration-500 ease-in-out"
-            style={{
-              backgroundImage: `url(${hero.background_image_url})`,
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-            }}
-          />
+
+        {/* Overlay Content */}
+        <div className="relative z-10 max-w-3xl text-center px-4 flex flex-col items-center">
+          <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4 text-white drop-shadow-2xl">
+            {hero.title}
+          </h1>
+          <p className="text-lg md:text-xl mb-3 text-white/90 tracking-[0.2em] uppercase text-sm font-medium drop-shadow-xl">
+            {hero.subtitle}
+          </p>
+          <p className="text-base md:text-lg mb-8 text-white/80 drop-shadow-xl max-w-2xl">
+            {hero.description}
+          </p>
+
+          {hero.cta_text && (
+            <Link
+              to={hero.cta_link || "/products"}
+              className="inline-flex items-center space-x-2 bg-white text-forest px-8 py-3 rounded-full font-bold hover:bg-gray-50 shadow-[0_0_30px_rgba(255,255,255,0.2)] hover:shadow-[0_0_40px_rgba(255,255,255,0.4)] transition-all duration-500 ease-in-out hover:-translate-y-1"
+            >
+              <span>{hero.cta_text}</span>
+              <ArrowRight className="w-5 h-5" />
+            </Link>
+          )}
         </div>
       </section>
     );
