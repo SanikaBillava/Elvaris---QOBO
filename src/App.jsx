@@ -33,6 +33,8 @@ import HeroList from "./pages/admin/HeroList";
 import HeroForm from "./pages/admin/HeroForm";
 import TestimonialList from "./pages/admin/TestimonialList";
 import TestimonialForm from "./pages/admin/TestimonialForm";
+import VideoList from "./pages/admin/VideoList";
+import VideoForm from "./pages/admin/VideoForm";
 import Settings from "./pages/admin/Settings";
 import PaymentSettings from "./pages/admin/PaymentSettings";
 if (typeof window !== "undefined" && import.meta.env.VITE_PROJECT_ID) {
@@ -97,6 +99,9 @@ export default function App() {
                     path="testimonials/:id"
                     element={<TestimonialForm />}
                   />
+                  <Route path="videos" element={<VideoList />} />
+                  <Route path="videos/new" element={<VideoForm />} />
+                  <Route path="videos/:id" element={<VideoForm />} />
                   <Route path="settings" element={<Settings />} />
                   <Route
                     path="payment-settings"

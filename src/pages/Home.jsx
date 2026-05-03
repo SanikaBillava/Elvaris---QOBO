@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Star, Quote } from "lucide-react";
+import { ArrowRight, Star, Quote, Play } from "lucide-react";
 import { api } from "../lib/api";
 import ProductCard from "../components/ProductCard";
 import TrustBadges from "../components/TrustBadges";
@@ -17,6 +17,7 @@ export default function Home() {
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [testimonials, setTestimonials] = useState([]);
+  const [videos, setVideos] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -50,6 +51,28 @@ export default function Home() {
 
       if (testimonialsRes?.success) {
         setTestimonials(testimonialsRes.data);
+      }
+
+      try {
+        const videosRes = await api.videos.getAll();
+        if (videosRes?.success && videosRes.data && videosRes.data.length > 0) {
+          setVideos(videosRes.data);
+        } else {
+          // Dummy data for design visualization until backend is populated
+          setVideos([
+            { id: 1, video_url: 'https://www.w3schools.com/html/mov_bbb.mp4', product_name: 'Vitamin C Serum' },
+            { id: 2, video_url: 'https://www.w3schools.com/html/mov_bbb.mp4', product_name: 'Shahi Ubtan Face Wash' },
+            { id: 3, video_url: 'https://www.w3schools.com/html/mov_bbb.mp4', product_name: 'Advanced Hair Serum' },
+            { id: 4, video_url: 'https://www.w3schools.com/html/mov_bbb.mp4', product_name: 'Matte Sunscreen' },
+          ]);
+        }
+      } catch (err) {
+        setVideos([
+          { id: 1, video_url: 'https://www.w3schools.com/html/mov_bbb.mp4', product_name: 'Vitamin C Serum' },
+          { id: 2, video_url: 'https://www.w3schools.com/html/mov_bbb.mp4', product_name: 'Shahi Ubtan Face Wash' },
+          { id: 3, video_url: 'https://www.w3schools.com/html/mov_bbb.mp4', product_name: 'Advanced Hair Serum' },
+          { id: 4, video_url: 'https://www.w3schools.com/html/mov_bbb.mp4', product_name: 'Matte Sunscreen' },
+        ]);
       }
     } catch (err) {
       console.error("Failed to load data:", err);
@@ -145,42 +168,55 @@ export default function Home() {
   };
 
   const renderCategoriesSection = () => (
-    <section className="relative py-20 bg-[#FDFBF9] overflow-hidden duration-500 ease-in-out">
+    <section className="relative py-16 bg-white overflow-hidden duration-500 ease-in-out">
       {/* Decorative Wave Background Pattern */}
       <div 
-        className="absolute inset-0 opacity-40"
+        className="absolute inset-0 opacity-40 pointer-events-none"
         style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='100' height='20' viewBox='0 0 100 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M21.184 20c.357-.13.72-.264 1.088-.402l1.768-.661C33.64 15.347 39.647 14 50 14c10.271 0 15.362 1.222 24.629 4.928.955.383 1.869.74 2.75 1.072h6.225c-2.51-.73-5.139-1.691-8.233-2.928C65.888 13.278 60.562 12 50 12c-10.626 0-16.855 1.397-26.66 5.063l-1.767.662c-2.475.923-4.66 1.674-6.724 2.275h6.335zm0-20C13.258 2.892 8.077 4 0 4V2c5.744 0 9.951-.574 14.85-2h6.334zM77.38 0C85.239 2.966 90.502 4 100 4V2c-6.842 0-11.386-.542-16.396-2h-6.225zM0 14c8.44 0 13.718-1.21 22.272-4.402l1.768-.661C33.64 5.347 39.647 4 50 4c10.271 0 15.362 1.222 24.629 4.928C84.112 12.722 89.438 14 100 14v-2c-10.271 0-15.362-1.222-24.629-4.928C65.888 3.278 60.562 2 50 2 39.374 2 33.145 3.397 23.34 7.063l-1.767.662C13.223 10.84 8.163 12 0 12v2z' fill='%2384A98C' fill-opacity='0.15' fill-rule='evenodd'/%3E%3C/svg%3E")`,
+          backgroundImage: `url("data:image/svg+xml,%3Csvg width='100' height='20' viewBox='0 0 100 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M21.184 20c.357-.13.72-.264 1.088-.402l1.768-.661C33.64 15.347 39.647 14 50 14c10.271 0 15.362 1.222 24.629 4.928.955.383 1.869.74 2.75 1.072h6.225c-2.51-.73-5.139-1.691-8.233-2.928C65.888 13.278 60.562 12 50 12c-10.626 0-16.855 1.397-26.66 5.063l-1.767.662c-2.475.923-4.66 1.674-6.724 2.275h6.335zm0-20C13.258 2.892 8.077 4 0 4V2c5.744 0 9.951-.574 14.85-2h6.334zM77.38 0C85.239 2.966 90.502 4 100 4V2c-6.842 0-11.386-.542-16.396-2h-6.225zM0 14c8.44 0 13.718-1.21 22.272-4.402l1.768-.661C33.64 5.347 39.647 4 50 4c10.271 0 15.362 1.222 24.629 4.928C84.112 12.722 89.438 14 100 14v-2c-10.271 0-15.362-1.222-24.629-4.928C65.888 3.278 60.562 2 50 2 39.374 2 33.145 3.397 23.34 7.063l-1.767.662C13.223 10.84 8.163 12 0 12v2z' fill='%2384A98C' fill-opacity='0.25' fill-rule='evenodd'/%3E%3C/svg%3E")`,
           backgroundSize: '100px 20px',
         }}
       />
       <div className="container relative z-10 mx-auto px-4">
-        <h2 className="font-serif text-4xl font-bold text-center mb-16 text-gray-900 duration-500 ease-in-out">
-          Explore Categories
-        </h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="text-center mb-10">
+          <p className="text-[10px] font-bold text-[#C5A371] uppercase tracking-[0.25em] mb-2">Our Collections</p>
+          <h2 className="font-sans text-2xl md:text-3xl font-light text-gray-900">
+            Shop By <span className="font-serif italic text-[#C5A371]">Category</span>
+          </h2>
+        </div>
+        
+        <div className="w-full max-w-7xl mx-auto">
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-8 md:gap-16 px-4 pb-8 pt-4 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] before:content-[''] before:m-auto after:content-[''] after:m-auto">
         {categories.map((category) => (
           <Link
             key={category.id}
             to={`/products?category=${category.slug}`}
-            className="group flex flex-col items-center duration-500 ease-in-out"
+            className="group flex flex-col items-center flex-shrink-0 snap-center duration-500 ease-in-out w-28 md:w-36"
           >
-            <div className="relative w-32 h-32 md:w-48 md:h-48 rounded-full overflow-hidden border-4 border-[#FDFBF9] shadow-sm group-hover:shadow-lg transition-shadow duration-500 ease-in-out mb-4">
-              <img
-                src={category.image_url}
-                alt={category.name}
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ease-in-out"
-                onError={(event) => {
-                  event.target.src = CATEGORY_FALLBACK_IMAGE;
-                }}
-              />
+            <div className="relative w-24 h-24 md:w-32 md:h-32 rounded-full p-1.5 mb-4 border border-[#C5A371]/30 group-hover:border-[#C5A371] transition-colors duration-500">
+              <div className="w-full h-full rounded-full overflow-hidden shadow-sm group-hover:shadow-[0_10px_20px_rgba(197,163,113,0.3)] transition-shadow duration-500 ease-in-out relative">
+                <img
+                  src={category.image_url}
+                  alt={category.name}
+                  className="w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-700 ease-out"
+                  onError={(event) => {
+                    event.target.src = CATEGORY_FALLBACK_IMAGE;
+                  }}
+                />
+                <div className="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors duration-500"></div>
+              </div>
             </div>
-            <h3 className="text-gray-900 text-sm font-bold uppercase tracking-wider text-center duration-500 ease-in-out">
+            
+            <h3 className="text-gray-900 text-xs md:text-sm font-bold uppercase tracking-wider text-center group-hover:text-[#2D5A27] transition-colors duration-300">
               {category.name}
             </h3>
+            <p className="text-[9px] sm:text-[10px] text-gray-500 uppercase tracking-widest mt-1 group-hover:text-[#C5A371] transition-colors duration-300">
+              Explore Range
+            </p>
           </Link>
         ))}
-      </div>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -262,12 +298,78 @@ export default function Home() {
     );
   };
 
+  const renderVideosSection = () => {
+    if (!videos || videos.length === 0) return null;
+
+    return (
+      <section className="relative py-20 bg-[#FDFBF9] overflow-hidden duration-500 ease-in-out">
+        {/* Developer Note: Admin should be able to upload MP4 files or paste YouTube/Instagram links via the Admin Panel to populate this videos array. */}
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="font-serif text-[#C5A371] text-3xl md:text-5xl font-bold mb-4">See the Glow</h2>
+            <p className="text-lg md:text-xl text-gray-700 uppercase tracking-widest font-medium">Real Results, Real People</p>
+          </div>
+
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-6 md:grid md:grid-cols-4 lg:grid-cols-5 md:gap-6 px-4 pb-8 pt-4 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+            {videos.map((video) => (
+              <div 
+                key={video.id} 
+                className="relative group w-64 md:w-full flex-shrink-0 snap-center rounded-3xl overflow-hidden shadow-lg aspect-[9/16] bg-black duration-500 ease-in-out cursor-pointer"
+                onMouseEnter={(e) => {
+                  const vid = e.currentTarget.querySelector('video');
+                  if (vid) vid.play();
+                }}
+                onMouseLeave={(e) => {
+                  const vid = e.currentTarget.querySelector('video');
+                  if (vid) {
+                    vid.pause();
+                    vid.currentTime = 0;
+                  }
+                }}
+              >
+                <video 
+                  src={video.video_url} 
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  muted 
+                  loop 
+                  playsInline
+                />
+                <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors duration-500"></div>
+                
+                {/* Play Icon */}
+                <div className="absolute inset-0 flex items-center justify-center opacity-80 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="w-12 h-12 rounded-full bg-white/30 backdrop-blur-sm flex items-center justify-center">
+                    <Play className="w-6 h-6 text-white ml-1" />
+                  </div>
+                </div>
+
+                {/* Glassmorphism Product Name */}
+                <div className="absolute bottom-4 left-4 right-4">
+                  <div className="bg-white/20 backdrop-blur-md border border-white/30 rounded-2xl p-3 text-center shadow-sm transition-all duration-300 group-hover:bg-white/30">
+                    <p className="text-white text-sm font-semibold truncate">{video.product_name}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center mt-8">
+            <a href="#" className="inline-block text-sm font-medium text-gray-600 hover:text-gray-900 uppercase tracking-widest border-b border-gray-400 hover:border-gray-900 transition-all duration-300 pb-1">
+              Follow us on Instagram
+            </a>
+          </div>
+        </div>
+      </section>
+    );
+  };
+
   return (
     <div className="scroll-smooth duration-500 ease-in-out">
       {renderHeroSection()}
       <TrustBadges />
       {renderCategoriesSection()}
       {renderFeaturedSection()}
+      {renderVideosSection()}
       {renderTestimonialsSection()}
     </div>
   );

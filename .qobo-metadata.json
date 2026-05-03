@@ -489,6 +489,33 @@
             "default": "CURRENT_TIMESTAMP"
           }
         }
+      },
+      "videos": {
+        "fields": {
+          "id": {
+            "type": "UUID",
+            "primaryKey": true,
+            "autoGenerate": true
+          },
+          "product_name": {
+            "type": "VARCHAR(255)"
+          },
+          "video_url": {
+            "type": "VARCHAR(500)",
+            "required": true
+          },
+          "display_order": {
+            "type": "INTEGER",
+            "default": 0
+          },
+          "created_at": {
+            "type": "TIMESTAMP",
+            "default": "CURRENT_TIMESTAMP"
+          }
+        },
+        "indexes": [
+          "display_order"
+        ]
       }
     },
     "apiResources": [
@@ -501,7 +528,8 @@
       "hero_sections",
       "testimonials",
       "settings",
-      "payment_settings"
+      "payment_settings",
+      "videos"
     ]
   },
   "projectId": "a5ab7204-42a5-4cbd-ab95-20b2712602a1",

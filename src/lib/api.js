@@ -164,6 +164,22 @@ export const api = {
     delete: async (id) =>
       await apiRequest(`/api/v1/testimonials/${id}`, { method: "DELETE" }),
   },
+  videos: {
+    getAll: async () => await apiRequest("/api/v1/videos"),
+    getById: async (id) => await apiRequest(`/api/v1/videos/${id}`),
+    create: async (data) =>
+      await apiRequest("/api/v1/videos", {
+        method: "POST",
+        body: JSON.stringify(data),
+      }),
+    update: async (id, data) =>
+      await apiRequest(`/api/v1/videos/${id}`, {
+        method: "PUT",
+        body: JSON.stringify(data),
+      }),
+    delete: async (id) =>
+      await apiRequest(`/api/v1/videos/${id}`, { method: "DELETE" }),
+  },
   settings: {
     get: async () => {
       const response = await apiRequest("/api/v1/settings");
